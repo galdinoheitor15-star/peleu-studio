@@ -1,0 +1,54 @@
+*{box-sizing:border-box;margin:0}
+body{font:500 1.0625rem/1.5 Barlow,system-ui,sans-serif;background:#eceef1;color:#0c0d0f}
+h1,h2,h3,.btn,header strong{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.15;letter-spacing:.01em}
+h2{font-size:1.75rem}
+h3{font-size:1.2rem;margin:28px 0 10px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #b3121d;outline-offset:3px}
+.btn{min-height:52px;padding:10px 26px;background:#bee830}
+.btn--claro{background:#0c0d0f;color:#fff}
+.erro{color:#b3121d;font-weight:700}
+.erro:empty{display:none}
+.login{min-height:100svh;display:grid;place-items:center;background:#0c0d0f;padding:24px}
+.login form{width:min(100%,400px);background:#fff;padding:34px;display:grid;gap:18px}
+label{display:grid;gap:6px;font-weight:600}
+input{min-height:50px;padding:8px 14px;border:2px solid #6d737e;background:#fff;width:100%;min-width:0}
+.login a{padding:10px 0}
+header{display:flex;justify-content:space-between;align-items:center;background:#0c0d0f;color:#fff;padding:10px clamp(16px,4vw,48px);position:sticky;top:0;z-index:2}
+header strong{font-size:1.25rem}
+header button{min-height:46px;padding:0 14px;text-decoration:underline;text-underline-offset:5px}
+header :focus-visible{outline-color:#bee830}
+.aviso{background:#bee830;padding:12px clamp(16px,4vw,48px)}
+.aviso--erro{background:#b3121d;color:#fff}
+[data-painel]>main{padding:28px clamp(16px,4vw,48px) 80px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start;max-width:1500px;margin:auto}
+h2 b{background:#b3121d;color:#fff;padding:2px 12px;font-size:1.2rem}
+.lista{display:grid;gap:12px}
+[data-sec-pend] .lista{margin-top:16px}
+.vazio{color:#545963}
+.ped{background:#fff;padding:18px 20px;display:grid;gap:8px}
+.ped--pendente{box-shadow:inset 6px 0 0 #bee830}
+.ped--confirmado{box-shadow:inset 6px 0 0 #12805c}
+.ped--concluido{opacity:.8}
+.ped__topo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-weight:700;font-size:1.15rem}
+.ped small{font-size:1rem;color:#454a54}
+.ped__acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ped__acoes :is(button,a){min-height:46px;display:inline-flex;align-items:center;padding:6px 16px;background:#e3e6eb;font-weight:700;text-decoration:none;color:inherit}
+.ped__acoes .sim{background:#12805c;color:#fff}
+.ped__acoes .nao{background:none;color:#b3121d;text-decoration:underline;text-underline-offset:4px}
+.ped .alerta{color:#b3121d;font-weight:700}
+.dia{display:flex;align-items:center;gap:14px}
+.dia h2{flex:1;text-align:center}
+.dia button{width:52px;height:52px;background:#fff;font-size:1.8rem;line-height:1}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:16px}
+.semana button{background:#fff;padding:8px 2px;min-height:68px;display:grid;justify-items:center;align-content:center;line-height:1.2}
+.semana button[aria-pressed=true]{background:#0c0d0f;color:#bee830}
+.semana small{font-size:.9rem}
+.semana b{font-size:1.2rem}
+.semana i{height:5px;display:flex;gap:3px}
+.semana i span{width:12px;background:#b3121d}
+.semana button[aria-pressed=true] i span{background:#bee830}
+.fechar{display:grid;grid-template-columns:1fr 1fr 2fr auto;gap:12px;align-items:end;margin-top:14px}
+.fechar .erro{grid-column:1/-1}
+@media(max-width:899px){[data-painel]>main{grid-template-columns:minmax(0,1fr)}.fechar{grid-template-columns:1fr 1fr}.fechar label:nth-child(3),.fechar .btn{grid-column:1/-1}}

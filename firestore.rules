@@ -1,0 +1,52 @@
+rules_version = '2';
+
+// Regras do Firestore da Peléu Studio. Cole em Firestore > Regras, troque o UID e publique.
+// Só a conta da loja lê os dados dos clientes e mexe na agenda.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function loja() { return request.auth != null && request.auth.uid == 'COLE_AQUI_O_UID_DA_LOJA'; }
+    function dataOk(d) { return d is string && d.matches('^20[2-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$'); }
+    function horaOk(h) { return h is string && h.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$'); }
+    // 08:30 e 18:00 são o expediente: se mudar em js/config.js, mude aqui também.
+    function faixaOk(f) { return f is map && f.keys().hasOnly(['data', 'inicio', 'fim']) && dataOk(f.data) && horaOk(f.inicio) && horaOk(f.fim) && f.inicio < f.fim && f.inicio >= '08:30' && f.fim <= '18:00'; }
+    // As regras não têm laço: confere uma a uma, até 12 dias de serviço.
+    function faixasOk(l) {
+      return l is list && l.size() >= 1 && l.size() <= 12 && faixaOk(l[0])
+        && (l.size() < 2 || faixaOk(l[1])) && (l.size() < 3 || faixaOk(l[2])) && (l.size() < 4 || faixaOk(l[3]))
+        && (l.size() < 5 || faixaOk(l[4])) && (l.size() < 6 || faixaOk(l[5])) && (l.size() < 7 || faixaOk(l[6]))
+        && (l.size() < 8 || faixaOk(l[7])) && (l.size() < 9 || faixaOk(l[8])) && (l.size() < 10 || faixaOk(l[9]))
+        && (l.size() < 11 || faixaOk(l[10])) && (l.size() < 12 || faixaOk(l[11]));
+    }
+    function texto(t, min, max) { return t is string && t.size() >= min && t.size() <= max; }
+
+    // Datas e horas ocupadas, sem dado pessoal. Só nasce junto com o pedido de mesmo id.
+    match /ocupacoes/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['data', 'faixas', 'status'])
+        && dataOk(request.resource.data.data) && faixasOk(request.resource.data.faixas) && request.resource.data.status == 'pendente'
+        && request.resource.data.data == request.resource.data.faixas[0].data
+        && !exists(/databases/$(database)/documents/agendamentos/$(id))
+        && getAfter(/databases/$(database)/documents/agendamentos/$(id)).data.faixas == request.resource.data.faixas;
+      allow update, delete: if loja();
+    }
+    match /bloqueios/{id} { allow read: if true; allow write: if loja(); }
+
+    // Nome, WhatsApp e carro do cliente: só a loja lê.
+    match /agendamentos/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['codigo', 'criadoEm', 'status', 'cliente', 'data', 'inicio', 'servicos', 'faixas'])
+        && request.resource.data.status == 'pendente'
+        && request.resource.data.codigo is string && request.resource.data.codigo.matches('^PS-[A-Z0-9]{4}$')
+        && texto(request.resource.data.criadoEm, 10, 30)
+        && dataOk(request.resource.data.data) && horaOk(request.resource.data.inicio)
+        && request.resource.data.servicos is list && request.resource.data.servicos.size() >= 1 && request.resource.data.servicos.size() <= 7
+        && request.resource.data.servicos.hasOnly(['lavagem', 'polimento', 'higienizacao', 'ar', 'motor', 'cera'])
+        && request.resource.data.cliente is map && request.resource.data.cliente.keys().hasOnly(['nome', 'whatsapp', 'carro', 'obs'])
+        && texto(request.resource.data.cliente.nome, 2, 80) && texto(request.resource.data.cliente.carro, 2, 80) && texto(request.resource.data.cliente.obs, 0, 400)
+        && request.resource.data.cliente.whatsapp is string && request.resource.data.cliente.whatsapp.matches('^[0-9]{10,13}$')
+        // as faixas são conferidas em ocupacoes; aqui basta serem as mesmas
+        && request.resource.data.faixas[0].data == request.resource.data.data && request.resource.data.faixas[0].inicio == request.resource.data.inicio
+        && getAfter(/databases/$(database)/documents/ocupacoes/$(id)).data.faixas == request.resource.data.faixas;
+      allow read, update, delete: if loja();
+    }
+  }
+}

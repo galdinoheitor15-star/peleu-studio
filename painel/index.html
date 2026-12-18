@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agenda | Peléu Studio</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c0d0f">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/fontes.css">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+<main class="login" data-login hidden>
+  <form data-form-login><img src="../img/logo.svg" width="76" height="76" alt=""><h1>Agenda da loja</h1>
+    <label data-email>E-mail<input name="email" type="email" autocomplete="username"></label>
+    <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
+    <p class="erro" role="alert" data-erro-login></p><button class="btn">Entrar</button><a href="../">Voltar ao site</a></form>
+</main>
+<div data-painel hidden>
+  <header><strong>Peléu Studio</strong><button type="button" data-sair>Sair</button></header>
+  <p class="aviso" data-demo hidden>Modo demonstração: aqui só aparecem os pedidos feitos neste mesmo navegador. Para receber os de todos os clientes, siga o arquivo FIREBASE.md.</p>
+  <p class="aviso aviso--erro" role="alert" data-falha hidden></p>
+  <main>
+    <section data-sec-pend><h2>Esperando resposta <b data-n-pend></b></h2><div class="lista" data-pendentes></div></section>
+    <section><div class="dia"><button type="button" data-passo="-1" aria-label="Dia anterior">‹</button><h2 data-titulo aria-live="polite"></h2><button type="button" data-passo="1" aria-label="Próximo dia">›</button></div>
+      <div class="semana" data-semana></div>
+      <h3>Chegam</h3><div class="lista" data-chegam></div>
+      <h3>Já estão na loja</h3><div class="lista" data-ficam></div>
+      <h3>Horários fechados</h3><div class="lista" data-fechados></div>
+      <form class="fechar" data-fechar><label>De<input type="time" name="inicio" value="08:30" required></label><label>Até<input type="time" name="fim" value="18:00" required></label><label>Motivo<input name="motivo" maxlength="60" placeholder="Ex.: folga"></label><button class="btn btn--claro">Fechar horário</button><p class="erro" role="alert" data-erro-fechar></p></form>
+    </section>
+  </main>
+</div>
+<script type="module" src="painel.js"></script>
+</body>
+</html>
